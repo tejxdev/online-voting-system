@@ -1,0 +1,231 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(170deg, #e0f2fd 0%, #f8fbff 35%, #edf9f1 100%);
+    color: #1f2937;
+    min-height: 100vh;
+}
+
+.page-container {
+    max-width: 480px;
+    margin: 64px auto;
+    padding: 28px;
+    background: #ffffff;
+    box-shadow: 0 15px 30px rgba(36, 52, 65, 0.12);
+    border-radius: 16px;
+    border: 1px solid rgba(12, 82, 168, 0.08);
+    backdrop-filter: none;
+}
+
+.form-box h2,
+.page-container h2 {
+    margin-bottom: 18px;
+    text-align: center;
+    color: #1a3a63;
+    font-size: 1.8rem;
+    letter-spacing: 0.3px;
+}
+
+p {
+    line-height: 1.55;
+    margin: 0 0 12px;
+}
+
+input, select, textarea {
+    font-family: inherit;
+}
+
+.form-box input[type="text"],
+.form-box input[type="password"],
+.form-box input[type="number"],
+.form-box input[type="email"] {
+    width: 100%;
+    padding: 12px 14px;
+    margin: 10px 0;
+    border: 1px solid #bed2e6;
+    border-radius: 8px;
+    background: #ffffff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-box input:focus {
+    outline: none;
+    border-color: #2980b9;
+    box-shadow: 0 0 0 3px rgba(41, 128, 185, 0.15);
+}
+
+.form-box button {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0 4px;
+    background: linear-gradient(135deg, #0056f8, #006bff);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-box button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 16px rgba(0, 91, 235, 0.28);
+}
+
+.small-link {
+    text-align: center;
+    margin-top: 14px;
+}
+
+.small-link a {
+    color: #2f80ed;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.small-link a:hover {
+    text-decoration: underline;
+}
+
+.result-list p {
+    background: #eef5ff;
+    border: 1px solid #c8dbf4;
+    padding: 9px 12px;
+    border-radius: 8px;
+    margin: 9px 0;
+    font-weight: 600;
+}
+
+.option label {
+    display: block;
+    margin: 8px 0;
+    padding: 8px 10px;
+    border: 1px solid #d9e6f4;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.option input[type="radio"] {
+    margin-right: 8px;
+}
+
+.option label:hover {
+    background: #f3f8ff;
+    border-color: #a8cffa;
+}
+
+.alert {
+    margin: 0 0 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+}
+
+.alert-error {
+    background: #ffe8ea;
+    border: 1px solid #f5ced6;
+    color: #a51f34;
+}
+
+.alert-success {
+    background: #e5f8eb;
+    border: 1px solid #b8dec1;
+    color: #1d6f3f;
+}
+
+.form-box h2,
+.page-container h2 {
+    margin-bottom: 18px;
+    text-align: center;
+    color: #333;
+}
+
+.form-box input[type="text"],
+.form-box input[type="password"] {
+    width: 100%;
+    padding: 10px 11px;
+    margin: 11px 0;
+    border: 1px solid #b0bfcf;
+    border-radius: 6px;
+    box-sizing: border-box;
+    background: #fff;
+}
+
+.form-box button {
+    width: 100%;
+    padding: 11px;
+    margin-top: 8px;
+    background: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.form-box button:hover {
+    background: #0056cc;
+}
+
+.small-link {
+    text-align: center;
+    margin-top: 14px;
+}
+
+.small-link a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.small-link a:hover {
+    text-decoration: underline;
+}
+
+.result-list p {
+    background: #eef5ff;
+    border: 1px solid #c8dbf4;
+    padding: 8px 10px;
+    border-radius: 6px;
+    margin: 8px 0;
+}
+
+#resultChart {
+    width: 100%;
+    max-width: 460px;
+    height: 240px;
+    display: block;
+    margin: 16px auto 0;
+    image-rendering: crisp-edges;
+    image-rendering: -webkit-optimize-contrast;
+}
+
+.navbar {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.navbar a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 600;
+    background: #e6f0ff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #c8dbf4;
+    transition: all 0.2s ease;
+}
+
+.navbar a:hover {
+    color: #0056cc;
+    background: #dbe8ff;
+    border-color: #a8c8f7;
+}

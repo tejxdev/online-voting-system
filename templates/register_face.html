@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Registration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="page-container">
+        <div class="form-box">
+            <h2>Face Registration</h2>
+            <p>Please allow camera access and click "Start Camera" to capture your face.</p>
+            <button id="startCamera">Start Camera</button>
+            <div style="margin:15px 0; text-align:center; font-weight:bold; color:#333;" id="statusText">Camera is off</div>
+            <video id="video" width="320" height="240" style="display:none; border:2px solid #007BFF; border-radius:8px;"></video>
+            <canvas id="canvas" width="320" height="240" style="display:none; border:2px solid #28a745; border-radius:8px;"></canvas>
+            <br>
+            <button id="capture" style="display:none;">Capture Face</button>
+            <form id="faceForm" method="POST" style="display:none;">
+                <input type="hidden" name="image" id="imageInput">
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+    </div>
+    <script>
+        const video = document.getElementById('video');
+        const canvas = document.getElementById('canvas');
+        const captureBtn = document.getElementById('capture');
+        const faceForm = document.getElementById('faceForm');
+        const imageInput = document.getElementById('imageInput');
+        const startBtn = document.getElementById('startCamera');
+
+        const statusText = document.getElementById('statusText');
+
+        startBtn.addEventListener('click', () => {
+            navigator.mediaDevices.getUserMedia({ video: true })
+                .then(stream => {
+                    video.srcObject = stream;
+                    video.style.display = 'block';
+                    captureBtn.style.display = 'block';
+                    startBtn.style.display = 'none';
+                    statusText.innerText = 'Camera is on. Please position your face within the frame.';
+                    statusText.style.color = '#28a745';
+                })
+                .catch(err => {
+                    statusText.innerText = 'Camera could not be started: ' + err.message;
+                    statusText.style.color = '#dc3545';
+                    console.error(err);
+                });
+        });
+
+        captureBtn.addEventListener('click', () => {
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            canvas.getContext('2d').drawImage(video, 0, 0);
+            video.style.display = 'none';
+            canvas.style.display = 'block';
+            statusText.innerText = 'Face captured. Verify details and click Submit.';
+            statusText.style.color = '#007BFF';
+            const dataURL = canvas.toDataURL('image/png');
+            imageInput.value = dataURL;
+            faceForm.style.display = 'block';
+            captureBtn.style.display = 'none';
+        });
+    </script>
+</body>
+</html>

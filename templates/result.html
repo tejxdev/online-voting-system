@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <a href="/">Home</a>
+        <a href="/vote">Vote</a>
+        <a href="/result">Result</a>
+        <a href="/logout">Logout</a>
+    </div>
+    <div class="page-container">
+        <h2>Results</h2>
+        <div class="chart-container" style="width:90%;max-width:800px;margin:auto;">
+            <canvas id="chartCanvas" height="300"></canvas>
+        </div>
+
+        <h3>Votes Details</h3>
+        <div id="result-list" class="result-list">
+            {% for c in data %}
+                <p>{{c.name}} - {{c.votes}} votes <a href="/candidate/edit/{{c.id}}">[Edit]</a></p>
+            {% endfor %}
+        </div>
+
+        <p class="small-link"><a href="/vote">Back to Vote</a></p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const chartCtx = document.getElementById('chartCanvas').getContext('2d');
+        const initialLabels = {{ labels | tojson }};
+        const initialVotes = {{ votes | tojson }};
+
+        const config = {
+            type: 'bar',
+            data: {
+                labels: initialLabels,
+                datasets: [{
+                    label: 'Votes',
+                    data: initialVotes,
+                    backgroundColor: ['#4e73df','#1cc88a','#36b9cc','#f6c23e','#e74a3b','#858796'],
+                    borderColor: '#ffffff',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: true },
+                    title: { display: true, text: 'Live Voting Results' }
+                },
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        };
+
+        const chart = new Chart(chartCtx, config);
+
+        function refreshResults() {
+            fetch('/result-data')
+                .then(res => res.json())
+                .then(json => {
+                    chart.data.labels = json.labels;
+                    chart.data.datasets[0].data = json.votes;
+                    chart.update();
+
+                    const list = document.getElementById('result-list');
+                    list.innerHTML = '';
+                    json.data.forEach(c => {
+                        const p = document.createElement('p');
+                        p.textContent = `${c.name} - ${c.votes} votes`;
+                        const edit = document.createElement('a');
+                        edit.href = `/candidate/edit/${c.id}`;
+                        edit.textContent = ' [Edit]';
+                        p.appendChild(edit);
+                        list.appendChild(p);
+                    });
+                })
+                .catch(e => console.error('Error refreshing results', e));
+        }
+
+        setInterval(refreshResults, 5000);
+    </script>
+</body>
+</html>

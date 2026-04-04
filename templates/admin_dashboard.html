@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <a href="/">Home</a>
+        <a href="/vote">Vote</a>
+        <a href="/result">Result</a>
+        <a href="/logout">Logout</a>
+    </div>
+    <div class="page-container">
+        <h2>Admin Dashboard</h2>
+        <p><a href="/admin/candidate/add">Add New Candidate</a> | <a href="/result">View Public Results</a> | <a href="/admin/audit">View Audit Log</a> | <a href="/logout">Logout</a></p>
+        <div class="result-list">
+            {% for c in candidates %}
+                <p>{{ c.name }} - {{ c.votes }} votes
+                    <a href="/candidate/edit/{{c.id}}">[Edit]</a>
+                    <a href="/admin/candidate/delete/{{c.id}}" style="color:red;">[Delete]</a>
+                </p>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

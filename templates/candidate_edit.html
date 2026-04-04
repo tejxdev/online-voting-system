@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Candidate</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <a href="/">Home</a>
+        <a href="/vote">Vote</a>
+        <a href="/result">Result</a>
+        <a href="/logout">Logout</a>
+    </div>
+    <div class="page-container">
+        <form class="form-box" method="POST">
+            <h2>Edit Candidate</h2>
+            <label for="name">Candidate Name</label>
+            <input type="text" id="name" name="name" value="{{ candidate.name }}" required>
+            <button type="submit">Save</button>
+        </form>
+        <p class="small-link"><a href="/result">Back to Results</a></p>
+    </div>
+</body>
+</html>

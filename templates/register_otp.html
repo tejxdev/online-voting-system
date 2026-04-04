@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aadhaar OTP Verification</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <a href="/">Home</a>
+        <a href="/vote">Vote</a>
+        <a href="/result">Result</a>
+        <a href="/logout">Logout</a>
+    </div>
+    <div class="page-container">
+        <form class="form-box" method="POST">
+            <h2>Enter OTP</h2>
+            {% if error %}
+                <p style="color:red; text-align:center;">{{ error }}</p>
+            {% endif %}
+            <p style="text-align:center; color:#555;">An OTP has been sent to your email.</p>
+            {% if otp_display %}
+                <p style="color:green; text-align:center; font-weight:bold;">Current OTP: {{ otp_display }}</p>
+            {% endif %}
+            <input type="text" name="otp" placeholder="Enter OTP" required>
+            <button type="submit">Verify OTP</button>
+        </form>
+        <p class="small-link"><a href="/register/otp/resend">Resend OTP</a></p>
+        <p class="small-link"><a href="/register">Back to Register</a></p>
+    </div>
+</body>
+</html>

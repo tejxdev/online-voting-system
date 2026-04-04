@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Audit Log</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <div class="navbar">
+        <a href="/">Home</a>
+        <a href="/vote">Vote</a>
+        <a href="/result">Result</a>
+        <a href="/admin">Admin</a>
+        <a href="/logout">Logout</a>
+    </div>
+    <div class="page-container">
+        <h2>Audit Log: Vote History</h2>
+        {% if audit_entries %}
+            <div class="result-list">
+                {% for entry in audit_entries %}
+                    <p>
+                        <strong>#{{ entry.id }}</strong> -
+                        {{ entry.voter }} voted for {{ entry.candidate }}
+                        at {{ entry.voted_at }}
+                    </p>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No votes cast yet.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
